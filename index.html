@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Fashion AI - Wear Your Mind</title>
+    <meta name="description" content="A brain-responsive landing page for clothing that changes color and pattern based on the wearer's emotional and cognitive states.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon (Inline SVG for now, can be extracted later) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20,30 Q30,10 50,10 Q70,10 80,30 L90,40 L80,50 L80,90 L20,90 L20,50 L10,40 Z' fill='%23000000' stroke='%232196F3' stroke-width='2'/><path d='M35,40 Q50,20 65,40' fill='none' stroke='%23FF4081' stroke-width='2'/></svg>">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar text-center py-2">
+        <span class="text-uppercase tracking-wider">Wear your mind on your sleeve. Literally.</span>
+    </div>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <svg class="me-2" width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     <path d="M20,30 Q30,10 50,10 Q70,10 80,30 L90,40 L80,50 L80,90 L20,90 L20,50 L10,40 Z" fill="none" stroke="#2196F3" stroke-width="3"/>
+                     <path d="M30,40 C40,20 60,20 70,40" stroke="#FF4081" stroke-width="3" stroke-linecap="round"/>
+                     <path d="M35,55 C45,45 55,45 65,55" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="fw-bold">Neural Fashion AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#technology">Technology</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#connect">Connect</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center position-relative overflow-hidden">
+        <div class="neural-bg-overlay" id="neuralCanvas"></div>
+        <div class="container position-relative z-2 text-center">
+            <h1 class="display-1 fw-bold mb-4 hero-title">Fashion That Feels With You</h1>
+            <p class="lead mb-5 hero-subtitle">The world's first cognitive textile interface.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-outline-light btn-lg rounded-pill px-5" id="simulateBtn">Simulate Neural Link</button>
+            </div>
+            
+            <!-- Dynamic T-Shirt Preview -->
+            <div class="mt-5 t-shirt-preview mx-auto position-relative">
+                 <svg viewBox="0 0 200 200" class="t-shirt-svg">
+                    <defs>
+                        <mask id="tshirt-mask">
+                             <path d="M40,60 Q60,20 100,20 Q140,20 160,60 L180,80 L160,100 L160,180 L40,180 L40,100 L20,80 Z" fill="white"/>
+                        </mask>
+                    </defs>
+                    <rect x="0" y="0" width="200" height="200" fill="#111" mask="url(#tshirt-mask)"/>
+                    <g mask="url(#tshirt-mask)">
+                        <rect id="shirt-pattern" x="0" y="0" width="200" height="200" fill="url(#neural-gradient)" opacity="0.8"/>
+                    </g>
+                    <!-- Outline -->
+                    <path d="M40,60 Q60,20 100,20 Q140,20 160,60 L180,80 L160,100 L160,180 L40,180 L40,100 L20,80 Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                 </svg>
+                 <div class="emotion-indicator mt-3">
+                     <span id="current-emotion" class="badge rounded-pill bg-dark border border-secondary">Neutral State</span>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card p-4 h-100 border border-dark rounded-3">
+                        <div class="icon-wrapper mb-3 text-info">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <h3 class="h4 mb-3">EEG-Integrated Textiles</h3>
+                        <p class="text-muted">Micro-sensors woven directly into the fabric detect neural impulses in real-time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 h-100 border border-dark rounded-3">
+                        <div class="icon-wrapper mb-3 text-danger">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </div>
+                        <h3 class="h4 mb-3">Mood Color Mapping</h3>
+                        <p class="text-muted">Visualizes your emotional spectrum: Calm Blue, Excited Pink, Focused Gold.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 h-100 border border-dark rounded-3">
+                        <div class="icon-wrapper mb-3 text-warning">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="h4 mb-3">Social Connection Modes</h3>
+                        <p class="text-muted">Sync patterns with others to display compatibility and shared emotional states.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <footer class="py-4 text-center border-top border-secondary border-opacity-25">
+        <div class="container">
+            <p class="mb-0 text-muted small">© 2025 Neural Fashion AI. Developed by <a href="https://rivertheme.com/" target="_blank" rel="noopener noreferrer" class="copyright-link">RiverTheme</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
